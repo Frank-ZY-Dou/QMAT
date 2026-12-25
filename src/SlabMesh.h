@@ -27,7 +27,7 @@ public:
     bool is_non_manifold;
     bool is_disk;
     bool is_boundary;
-    bool is_selected;
+    bool is_selected = false;
 };
 
 class SlabEdge : public PrimEdge, public SlabPrim

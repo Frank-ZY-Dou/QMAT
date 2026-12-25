@@ -91,6 +91,8 @@ The program supports two running modes:
    v x y z r
    ...
    ```
+   Here `x y z r` are divided by the length of the bounding box diagonal of `surface_mesh.off`. Each pole is matched with the nearest vertex of the input medial axis, and this vertex keeps its position and radius. The output files are in the original scale.
+
    You can generate the points with others MAT methods and establish connections by using this mode. For example, we use [CoverageAxis](https://github.com/Frank-ZY-Dou/Coverage_Axis) to generate selected_points.
 
 ### Parameters:
@@ -121,12 +123,12 @@ Regular simplification with custom output path:
 
 Simplification with selected poles:
 ```
-./QMAT 2 ../data/bug.off ../data/bug.ma 200 ./results/ ../data/selected_points.txt
+./QMAT 2 ../data/bug.off ../data/bug.ma 200 ./results/ ../data/bug.txt
 ```
 
 Simplification with selected poles using default output path:
 ```
-./QMAT 2 ../data/bug.off ../data/bug.ma 200 ./data/ ../data/selected_points.txt
+./QMAT 2 ../data/bug.off ../data/bug.ma 200 ./data/ ../data/bug.txt
 ```
 
 ## The **.ma** Format

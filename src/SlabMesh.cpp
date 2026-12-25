@@ -1602,7 +1602,8 @@ void SlabMesh::EvaluateEdgeCollapseCost(unsigned eid){
 
     // 当发生翻转时，选取没有引起翻转的方式进行合并
     Wm4::Vector3d tempVector(lamdar.X(), lamdar.Y(), lamdar.Z());
-    if (!Contractible(v1, v2, tempVector))
+    // An edge with one selected point always collapses onto that point, so the selected point stays where it is.
+    if (!anchored && !Contractible(v1, v2, tempVector))
     {
         int count = 0;
         double *collapse_costs = new double[3];
@@ -2095,6 +2096,7 @@ void SlabMesh::Simplify_with_Selected_Pole(int threshold, vector<vector<double> 
 		int min_idx = -1;
         // 找到距离CA结果中最近的MA上的顶点
 		for (int vid = 0; vid < vertices.size(); vid++) {
+			if (!vertices[vid].first) continue; // removed vertex
 			vertices[vid].second->is_non_manifold;
 
 			vertices[vid].second->sphere.center;
@@ -2122,6 +2124,12 @@ void SlabMesh::Simplify_with_Selected_Pole(int threshold, vector<vector<double> 
 		selected_pole.push_back(mPoint);
 
 	}
+
+	// The queue was filled when the mesh was loaded, before the selected poles were known.
+	// Fill it again, so that the edges at a selected pole collapse onto the pole from the start.
+	while (!edge_collapses_queue.empty()) edge_collapses_queue.pop();
+	initCollapseQueue();
+
 	int check_count = 0;
 	
 	cout << "how many: " << check_count << " / "<< vset.size() << endl;
